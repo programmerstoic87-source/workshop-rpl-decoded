@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge: Bangun Websitemu Sendiri — RPL Decoded</title>
+  <meta name="description" content="Workshop RPL Decoded: bangun websitemu sendiri pakai AI dalam hitungan menit. Pilih level: Mudah, Menengah, atau Sulit.">
+  <meta property="og:title" content="Challenge: Bangun Websitemu Sendiri — RPL Decoded">
+  <meta property="og:description" content="Workshop RPL Decoded: bangun websitemu sendiri pakai AI dalam hitungan menit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Ambient background glows -->
+    <div class="ambient" aria-hidden="true">
+      <div class="glow glow-top"></div>
+      <div class="glow glow-right"></div>
+      <div class="glow glow-bottom"></div>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container hero-container">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          RPL Decoded · Live Workshop
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-white">🎯 Challenge: </span>
+          <span class="hero-title-gradient">Bangun Websitemu Sendiri</span>
+          <span class="hero-title-white"> dalam Hitungan Menit</span>
+        </h1>
+
+        <p class="hero-desc">
+          Kamu bakal coba bikin website kamu sendiri dengan bantuan AI. Tersedia
+          <strong>3 level kesulitan</strong> —
+          pilih sesuai seberapa berani kamu hari ini. Tidak ada yang salah, semua peserta menang. 🚀
+        </p>
+
+        <div class="level-buttons" id="levelButtons">
+          <button class="btn-level btn-easy" data-target="level-easy">
+            <span class="btn-dot">🟢</span> Mudah <span class="btn-arrow">↓</span>
+          </button>
+          <button class="btn-level btn-medium" data-target="level-medium">
+            <span class="btn-dot">🟡</span> Menengah <span class="btn-arrow">↓</span>
+          </button>
+          <button class="btn-level btn-hard" data-target="level-hard">
+            <span class="btn-dot">🔴</span> Sulit <span class="btn-arrow">↓</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LEVELS -->
+    <main class="levels" id="levelsContainer">
+      <!-- Level 1: Easy -->
+      <div id="level-easy" class="level-section scroll-mt-24">
+        <div class="level-card">
+          <div class="card-blob"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="badge badge-easy">● Mudah</span>
+              <span class="level-num">Level 1/3</span>
+            </div>
+
+            <h3 class="card-title">ID Card Generator</h3>
+
+            <div class="card-meta">
+              <span class="meta-tag">🤖 Tool: <strong>Gemini</strong></span>
+              <span class="meta-tag">⏱️ Estimasi: <strong>~10 menit</strong></span>
+            </div>
+
+            <div class="card-layout">
+              <div class="card-layout-left">
+                <!-- Form Kustomisasi (Easy) -->
+                <div class="card-customizer">
+                  <div class="customizer-title">✨ Kustomisasi ID Card Kamu</div>
+                  <div class="customizer-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="easyName">Nama Lengkap</label>
+                      <input type="text" id="easyName" class="form-input" placeholder="Masukkan namamu" value="Nama Lengkap">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easySchool">Nama Sekolah</label>
+                      <input type="text" id="easySchool" class="form-input" placeholder="Nama sekolah" value="SMK Contoh">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easyClass">Kelas & Jurusan</label>
+                      <input type="text" id="easyClass" class="form-input" placeholder="Kelas/Jurusan" value="XII RPL">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easyQuote">Motto / Quote</label>
+                      <input type="text" id="easyQuote" class="form-input" placeholder="Quote kamu" value="Belajar coding itu seru!">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easyHobby1">Hobi 1 (Emoji & Nama)</label>
+                      <input type="text" id="easyHobby1" class="form-input" placeholder="Contoh: 🎮 Game" value="🎮 Game">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easyHobby2">Hobi 2 (Emoji & Nama)</label>
+                      <input type="text" id="easyHobby2" class="form-input" placeholder="Contoh: 🎵 Musik" value="🎵 Musik">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easyHobby3">Hobi 3 (Emoji & Nama)</label>
+                      <input type="text" id="easyHobby3" class="form-input" placeholder="Contoh: ⚽ Bola" value="⚽ Bola">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="easyColor">Pilihan Aksen Warna</label>
+                      <select id="easyColor" class="form-input form-select">
+                        <option value="ungu ke biru">Ungu ke Biru (Default)</option>
+                        <option value="cyan ke biru">Cyan ke Biru</option>
+                        <option value="sunset orange ke merah">Sunset Orange ke Merah</option>
+                        <option value="emerald green ke teal">Emerald Green ke Teal</option>
+                        <option value="dark gold ke coklat">Dark Gold ke Coklat</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="btn-generate-direct" id="btnGenerateEasy" data-level="easy">
+                    <span>🪄 Generate </span>
+                  </button>
+                </div>
+
+                <ol class="steps">
+                  <li class="step-item"><span class="step-num">1</span> Buka &amp; Login <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" style="color: var(--brand-cyan); text-decoration: underline; font-weight: 600;">Gemini</a></li>
+                  <li class="step-item"><span class="step-num">2</span> Kustomisasi form &amp; klik tombol "Generate"</li>
+                  <li class="step-item"><span class="step-num">3</span> Tempel (Ctrl+V) &amp; kirim ke Gemini</li>
+                  <li class="step-item"><span class="step-num">4</span> Salin hasil kode HTML lengkap</li>
+                  <li class="step-item"><span class="step-num">5</span> Tempel ke <a href="https://onecompiler.com/html" target="_blank" rel="noopener noreferrer" style="color: var(--brand-cyan); text-decoration: underline; font-weight: 600;">OneCompiler</a></li>
+                </ol>
+
+                <div class="prompt-box" data-prompt="easy">
+                  <button class="copy-btn" data-prompt="easy">📋 Salin Prompt</button>
+                  <pre class="prompt-code"><code id="promptEasy"></code></pre>
+                  <div class="prompt-shortcuts">
+                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="btn-shortcut">🤖 Buka Gemini</a>
+                    <a href="https://onecompiler.com/html" target="_blank" rel="noopener noreferrer" class="btn-shortcut">🚀 Buka OneCompiler</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-layout-right">
+                <div class="preview">
+                  <div class="preview-header">
+                    <span class="preview-label">Contoh Hasil (Preview - Klik untuk membalik)</span>
+                    <div class="preview-line"></div>
+                  </div>
+                  <div class="preview-body">
+                    <div class="id-card" id="idCard">
+                      <div class="id-card-inner" id="idCardInner">
+                        <!-- Front Side -->
+                        <div class="id-card-front" id="idCardFront">
+                          <div class="id-avatar" id="easyPreviewAvatar">LK</div>
+                          <div class="id-name" id="easyPreviewName">Nama Lengkap</div>
+                          <div class="id-school" id="easyPreviewSchool">SMK Contoh · XII RPL</div>
+                          <div class="id-hint-flip">Klik untuk balik ↺</div>
+                        </div>
+                        <!-- Back Side -->
+                        <div class="id-card-back" id="idCardBack">
+                          <div class="id-quote" id="easyPreviewQuote">"Belajar coding itu seru!"</div>
+                          <div class="id-hobbies-title">Hobi &amp; Minat</div>
+                          <div class="id-hobbies" id="easyPreviewHobbies">
+                            <span>🎮 Game</span><span>🎵 Musik</span><span>⚽ Bola</span>
+                          </div>
+                          <div class="id-hint-flip">Klik untuk balik ↺</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="preview-note">* Ilustrasi tampilan akhir — hasil aslimu bisa berbeda tergantung prompt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 2: Medium -->
+      <div id="level-medium" class="level-section scroll-mt-24">
+        <div class="level-card">
+          <div class="card-blob"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="badge badge-medium">● Menengah</span>
+              <span class="level-num">Level 2/3</span>
+            </div>
+
+            <h3 class="card-title">One Page Portfolio</h3>
+
+            <div class="card-meta">
+              <span class="meta-tag">🤖 Tool: <strong>Gemini</strong></span>
+              <span class="meta-tag">⏱️ Estimasi: <strong>~20 menit</strong></span>
+            </div>
+
+            <div class="card-layout">
+              <div class="card-layout-left">
+                <!-- Form Kustomisasi (Medium) -->
+                <div class="card-customizer">
+                  <div class="customizer-title">✨ Kustomisasi Portofoliomu</div>
+                  <div class="customizer-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="mediumName">Nama Lengkap</label>
+                      <input type="text" id="mediumName" class="form-input" placeholder="Masukkan namamu" value="Nama Kamu">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumTagline">Tagline Karir / Minat</label>
+                      <input type="text" id="mediumTagline" class="form-input" placeholder="Tagline, e.g., Calon Software Engineer" value="Calon Software Engineer">
+                    </div>
+                    <div class="form-group full-width">
+                      <label class="form-label" for="mediumBio">Bio Singkat (About Me)</label>
+                      <input type="text" id="mediumBio" class="form-input" placeholder="Ceritakan singkat tentang dirimu" value="Saya adalah siswa SMK jurusan Software Engineering yang menyukai pembuatan web dan AI.">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumSkill1">Skill 1</label>
+                      <input type="text" id="mediumSkill1" class="form-input" value="HTML">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumSkill2">Skill 2</label>
+                      <input type="text" id="mediumSkill2" class="form-input" value="CSS">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumSkill3">Skill 3</label>
+                      <input type="text" id="mediumSkill3" class="form-input" value="JS">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumSkill4">Skill 4</label>
+                      <input type="text" id="mediumSkill4" class="form-input" value="React">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumProj1">Nama Project 1</label>
+                      <input type="text" id="mediumProj1" class="form-input" value="Personal Landing Page">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumProj2">Nama Project 2</label>
+                      <input type="text" id="mediumProj2" class="form-input" value="To-Do App Web">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumLink">Link Sosial Media</label>
+                      <input type="text" id="mediumLink" class="form-input" value="instagram.com/kamu">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="mediumColor">Tema Warna Aksen</label>
+                      <select id="mediumColor" class="form-input form-select">
+                        <option value="dark mode dengan aksen neon cyan">Gelap &amp; Neon Cyan (Default)</option>
+                        <option value="dark mode dengan aksen neon purple">Gelap &amp; Neon Purple</option>
+                        <option value="light mode minimalis biru">Terang &amp; Biru Minimalis</option>
+                        <option value="cyberpunk gelap aksen kuning">Cyberpunk Gelap &amp; Kuning</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="btn-generate-direct" id="btnGenerateMedium" data-level="medium">
+                    <span>🪄 Generate </span>
+                  </button>
+                </div>
+
+                <ol class="steps">
+                  <li class="step-item"><span class="step-num">1</span> Buka &amp; Login <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" style="color: var(--brand-cyan); text-decoration: underline; font-weight: 600;">Gemini</a></li>
+                  <li class="step-item"><span class="step-num">2</span> Kustomisasi form &amp; klik tombol "Generate"</li>
+                  <li class="step-item"><span class="step-num">3</span> Tempel (Ctrl+V) &amp; kirim ke Gemini</li>
+                  <li class="step-item"><span class="step-num">4</span> Salin hasil kode HTML lengkap</li>
+                  <li class="step-item"><span class="step-num">5</span> Tempel ke <a href="https://onecompiler.com/html" target="_blank" rel="noopener noreferrer" style="color: var(--brand-cyan); text-decoration: underline; font-weight: 600;">OneCompiler</a></li>
+                </ol>
+
+                <div class="prompt-box" data-prompt="medium">
+                  <button class="copy-btn" data-prompt="medium">📋 Salin Prompt</button>
+                  <pre class="prompt-code"><code id="promptMedium"></code></pre>
+                  <div class="prompt-shortcuts">
+                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="btn-shortcut">🤖 Buka Gemini</a>
+                    <a href="https://onecompiler.com/html" target="_blank" rel="noopener noreferrer" class="btn-shortcut">🚀 Buka OneCompiler</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-layout-right">
+                <div class="preview">
+                  <div class="preview-header">
+                    <span class="preview-label">Contoh Hasil (Preview)</span>
+                    <div class="preview-line"></div>
+                  </div>
+                  <div class="preview-body">
+                    <div class="mini-portfolio" id="miniPortfolio">
+                      <div class="mp-scroll" id="mediumPreviewScroll">
+                        <div class="mp-hero">
+                          <div class="mp-avatar-placeholder" id="mediumPreviewAvatar">NK</div>
+                          <div class="mp-name rpl-gradient-text" id="mediumPreviewName">Nama Kamu</div>
+                          <div class="mp-tagline" id="mediumPreviewTagline">Calon Software Engineer</div>
+                        </div>
+                        <div class="mp-section">
+                          <div class="mp-section-title">About</div>
+                          <div class="mp-skeleton w-full" id="mediumPreviewBio" style="height: auto; background: none; font-size: 0.625rem; color: var(--white-60); line-height: 1.4;">Saya adalah siswa SMK jurusan Software Engineering yang menyukai pembuatan web dan AI.</div>
+                        </div>
+                        <div class="mp-section">
+                          <div class="mp-section-title">Skills</div>
+                          <div class="mp-skills" id="mediumPreviewSkills">
+                            <span class="skill-badge">HTML</span>
+                            <span class="skill-badge">CSS</span>
+                            <span class="skill-badge">JS</span>
+                            <span class="skill-badge">React</span>
+                          </div>
+                        </div>
+                        <div class="mp-section">
+                          <div class="mp-section-title">Projects</div>
+                          <div class="mp-project-grid">
+                            <div class="mp-project-card">
+                              <div class="mp-project-img g1"></div>
+                              <div style="font-size: 0.5625rem; font-weight:600; margin-top: 0.25rem;" id="mediumPreviewProj1">Personal Landing Page</div>
+                              <div class="mp-project-bar w-1-2"></div>
+                            </div>
+                            <div class="mp-project-card">
+                              <div class="mp-project-img g2"></div>
+                              <div style="font-size: 0.5625rem; font-weight:600; margin-top: 0.25rem;" id="mediumPreviewProj2">To-Do App Web</div>
+                              <div class="mp-project-bar w-1-2"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="mp-section" style="padding-bottom: 1.5rem;">
+                          <div class="mp-section-title">Contact</div>
+                          <div class="mp-form">
+                            <div class="mp-field"></div>
+                            <div class="mp-btn" style="display:flex; align-items:center; justify-content:center; font-size:0.5625rem; color:#0D0D1F; font-weight:bold;" id="mediumPreviewLink">Kirim Pesan</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="preview-note">* Pratinjau perkiraan hasil akhir.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 3: Hard -->
+      <div id="level-hard" class="level-section scroll-mt-24">
+        <div class="level-card">
+          <div class="card-blob"></div>
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="badge badge-hard">● Sulit</span>
+              <span class="level-num">Level 3/3</span>
+            </div>
+
+            <h3 class="card-title">Portfolio Profesional ala Software Engineer</h3>
+
+            <div class="card-meta">
+              <span class="meta-tag">🤖 Tool: <strong>Claude</strong></span>
+              <span class="meta-tag">⏱️ Estimasi: <strong>~35 menit</strong></span>
+            </div>
+
+            <div class="card-layout">
+              <div class="card-layout-left">
+                <!-- Form Kustomisasi (Hard) -->
+                <div class="card-customizer">
+                  <div class="customizer-title">✨ Kustomisasi Portofolio Pro</div>
+                  <div class="customizer-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="hardName">Nama Lengkap</label>
+                      <input type="text" id="hardName" class="form-input" placeholder="Nama Lengkap" value="Nama Kamu">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="hardInitials">Nama Pendek / Inisial Logo</label>
+                      <input type="text" id="hardInitials" class="form-input" placeholder="Inisial Logo, e.g., NK." value="NK.">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="hardRole1">Role 1 (Animasi Typing)</label>
+                      <input type="text" id="hardRole1" class="form-input" value="Software Engineer">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="hardRole2">Role 2 (Animasi Typing)</label>
+                      <input type="text" id="hardRole2" class="form-input" value="Web Developer">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="hardRole3">Role 3 (Animasi Typing)</label>
+                      <input type="text" id="hardRole3" class="form-input" value="AI Enthusiast">
+                    </div>
+                    <div class="form-group full-width">
+                      <label class="form-label" for="hardBio">Bio Singkat (About Section)</label>
+                      <input type="text" id="hardBio" class="form-input" placeholder="Bio profesional singkat" value="Saya adalah siswa SMK RPL dengan ketertarikan tinggi pada pembuatan UI premium dan teknologi AI modern.">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="hardSkills">Daftar Skill (Pisahkan dengan koma)</label>
+                      <input type="text" id="hardSkills" class="form-input" placeholder="Skill, e.g., HTML, CSS, JS..." value="HTML, CSS, JS, React, Node.js, Git">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="hardColor">Gradient Aksen Warna</label>
+                      <select id="hardColor" class="form-input form-select">
+                        <option value="cyan ke purple">Cyan ke Purple (Default)</option>
+                        <option value="emerald ke teal">Emerald ke Teal</option>
+                        <option value="orange ke red">Orange ke Red</option>
+                        <option value="blue ke indigo">Blue ke Indigo</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="btn-generate-direct" id="btnGenerateHard" data-level="hard">
+                    <span>🪄 Generate </span>
+                  </button>
+                </div>
+
+                <ol class="steps">
+                  <li class="step-item"><span class="step-num">1</span> Buka &amp; Login <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" style="color: var(--brand-cyan); text-decoration: underline; font-weight: 600;">Claude</a></li>
+                  <li class="step-item"><span class="step-num">2</span> Kustomisasi form &amp; klik tombol "Generate"</li>
+                  <li class="step-item"><span class="step-num">3</span> Tempel (Ctrl+V) &amp; kirim ke Claude</li>
+                  <li class="step-item"><span class="step-num">4</span> Salin hasil kode HTML lengkap</li>
+                  <li class="step-item"><span class="step-num">5</span> Tempel ke <a href="https://onecompiler.com/html" target="_blank" rel="noopener noreferrer" style="color: var(--brand-cyan); text-decoration: underline; font-weight: 600;">OneCompiler</a></li>
+                </ol>
+
+                <div class="prompt-box" data-prompt="hard">
+                  <button class="copy-btn" data-prompt="hard">📋 Salin Prompt</button>
+                  <pre class="prompt-code"><code id="promptHard"></code></pre>
+                  <div class="prompt-shortcuts">
+                    <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="btn-shortcut">🤖 Buka Claude</a>
+                    <a href="https://onecompiler.com/html" target="_blank" rel="noopener noreferrer" class="btn-shortcut">🚀 Buka OneCompiler</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-layout-right">
+                <div class="preview">
+                  <div class="preview-header">
+                    <span class="preview-label">Contoh Hasil (Preview - Coba klik filter &amp; 🌙)</span>
+                    <div class="preview-line"></div>
+                  </div>
+                  <div class="preview-body">
+                    <div class="mini-portfolio" id="miniPortfolioHard">
+                      <div class="mp-navbar">
+                        <div class="mp-logo rpl-gradient-text" id="hardPreviewLogo">NK.</div>
+                        <div class="mp-nav-links">
+                          <span>Home</span><span>About</span><span>Work</span>
+                          <span class="mp-dark-toggle" id="hardThemeToggle">🌙</span>
+                        </div>
+                      </div>
+                      <div class="mp-scroll">
+                        <div class="mp-hero">
+                          <div class="mp-avatar-placeholder mp-avatar-grad" id="hardPreviewAvatar">NK</div>
+                          <div class="mp-name rpl-gradient-text" id="hardPreviewName">Nama Kamu</div>
+                          <div class="mp-tagline" id="hardPreviewTagline">Calon Software Engineer</div>
+                          <div class="mp-typing" id="hardPreviewTyping">&lt; Software Engineer /&gt;</div>
+                        </div>
+                        <div class="mp-section">
+                          <div class="mp-section-title">About</div>
+                          <div class="mp-skeleton w-full" id="hardPreviewBio" style="height: auto; background: none; font-size: 0.625rem; color: var(--white-60); line-height: 1.4;">Saya adalah siswa SMK RPL dengan ketertarikan tinggi pada pembuatan UI premium dan teknologi AI modern.</div>
+                        </div>
+                        <div class="mp-section">
+                          <div class="mp-section-title">Skills</div>
+                          <div class="mp-skills" id="hardPreviewSkills">
+                            <span class="skill-badge">HTML</span>
+                            <span class="skill-badge">CSS</span>
+                            <span class="skill-badge">JS</span>
+                            <span class="skill-badge">React</span>
+                            <span class="skill-badge">Node.js</span>
+                            <span class="skill-badge">Git</span>
+                          </div>
+                        </div>
+                        <div class="mp-section">
+                          <div class="mp-section-title">
+                            <span>Projects</span>
+                            <div class="mp-filter-bar" id="hardFilterBar">
+                              <span class="filter-active" data-filter="all">All</span>
+                              <span class="filter-inactive" data-filter="web">Web</span>
+                              <span class="filter-inactive" data-filter="ai">AI</span>
+                            </div>
+                          </div>
+                          <div class="mp-project-grid" id="hardProjectGrid">
+                            <div class="mp-project-card" data-category="web">
+                              <div class="mp-project-img g1"></div>
+                              <div style="font-size: 0.5625rem; font-weight:600; margin-top: 0.25rem;">E-Commerce Web</div>
+                              <div class="mp-project-bar w-3-4"></div>
+                              <div class="mp-project-bar w-1-2"></div>
+                            </div>
+                            <div class="mp-project-card" data-category="ai">
+                              <div class="mp-project-img g2"></div>
+                              <div style="font-size: 0.5625rem; font-weight:600; margin-top: 0.25rem;">AI Chat Assistant</div>
+                              <div class="mp-project-bar w-3-4"></div>
+                              <div class="mp-project-bar w-1-2"></div>
+                            </div>
+                            <div class="mp-project-card" data-category="web">
+                              <div class="mp-project-img g1" style="background: linear-gradient(135deg, rgba(82,232,255,0.4), rgba(123,47,190,0.4));"></div>
+                              <div style="font-size: 0.5625rem; font-weight:600; margin-top: 0.25rem;">Landing Page</div>
+                              <div class="mp-project-bar w-3-4"></div>
+                              <div class="mp-project-bar w-1-2"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="mp-section" style="padding-bottom: 1.5rem;">
+                          <div class="mp-section-title">Contact</div>
+                          <div class="mp-form">
+                            <div class="mp-field"></div>
+                            <div class="mp-field"></div>
+                            <div class="mp-field mp-field-lg"></div>
+                            <div class="mp-btn"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="preview-note">* Ilustrasi tampilan akhir — hasil aslimu bisa berbeda tergantung prompt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-container">
+        <div class="footer-brand rpl-gradient-text">RPL Decoded</div>
+        <p class="footer-credit">dibuat oleh <strong>Edgard Mahardika</strong> &amp; <strong>M Zainur Rochim A</strong></p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram" class="social-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.84a8.16 8.16 0 0 0 4.77 1.52V6.91a4.85 4.85 0 0 1-1.84-.22z"/></svg>
+          </a>
+        </div>
+        <p class="footer-copy">© 2026 RPL Decoded — All vibes reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
